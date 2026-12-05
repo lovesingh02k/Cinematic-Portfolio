@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Singh — Frontend & Full Stack Developer</title>
+<meta name="description" content="Love Singh — Frontend & Full Stack Developer from Bhilai, India. React.js, Tailwind CSS, GSAP, Node.js and Turso. Building and deploying responsive client and product websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="loading">
+
+<div id="amb"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<canvas id="bg" class="fx"></canvas>
+
+<!-- ================= LOADER ================= -->
+<div id="loader" aria-hidden="true">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="slice"></div>
+  <div class="ld-count">0</div>
+  <div class="ld-ghost">LOVE SINGH</div>
+  <div class="ld-text" id="ldText">THE DEVELOPER WHO SHIPS YOUR IDEA TO PRODUCTION</div>
+  <div class="ld-dot"></div>
+  <div class="seam"></div>
+</div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="logo" href="#home" data-go><b>L</b>OVE SINGH<i>.</i></a>
+  <nav class="links" id="links">
+    <a href="#projects" data-go>Projects</a>
+    <a href="#about" data-go>About</a>
+    <a href="#experience" data-go>Experience</a>
+    <a href="#services" data-go>Services</a>
+    <a href="#skills" data-go>Skills</a>
+    <a href="#contact" data-go>Contact</a>
+  </nav>
+  <a class="cta" href="#contact" data-go>Hire Me</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-stick">
+    <div class="hframe" id="hframe">
+      <div class="hart">
+        <div class="hglow" aria-hidden="true"></div>
+        <!-- laser streak sits BEHIND the portrait -->
+        <svg class="hlaser" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ffd9c8" stop-opacity="0"/><stop offset=".5" stop-color="#ffd9c8"/><stop offset="1" stop-color="#ff3a2a" stop-opacity="0"/></linearGradient>
+          <filter id="gw"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+          <path d="M1000 110L470 345" stroke="#ff6a4a" stroke-width="5" filter="url(#gw)" opacity=".8"/><path d="M1000 110L470 345" stroke="url(#lg)" stroke-width="1.6"/>
+        </svg>
+        <div class="portrait" id="portrait"><div class="p-in" id="pin"></div></div>
+      </div>
+      <svg class="hlines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M22 0H978L1000 22V538L978 560H22L0 538V22Z" fill="none" stroke="rgba(255,255,255,.22)" vector-effect="non-scaling-stroke"/>
+        <path d="M34 12H966L988 34V526L966 548H34L12 526V34Z" fill="none" stroke="rgba(255,120,100,.16)" vector-effect="non-scaling-stroke"/>
+        <path d="M160 0L330 560M850 0L655 560" stroke="rgba(255,255,255,.16)" vector-effect="non-scaling-stroke"/>
+        <path d="M22 0H978L1000 22V538L978 560H22L0 538V22Z" class="run" fill="none" stroke="#ff4a3a" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="1020"/>
+      </svg>
+      <div class="hcopy">
+        <div class="kick rv" style="--d:.5s">Frontend Developer • Full Stack</div>
+        <h1 class="hname" id="hname" data-text="LOVE SINGH">LOVE SINGH</h1>
+        <div class="hrole rv" style="--d:1.1s">React.js<em>/</em>Node.js<em>/</em>GSAP</div>
+        <p class="hdesc rv" style="--d:1.25s">Building responsive, animated websites — and shipping them live.</p>
+        <div class="hbtns rv" style="--d:1.4s">
+          <a class="btn red" href="#projects" data-go>Explore My Work <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a class="btn ghost" href="Love_Singh_Full_Stack_Resume.pdf" target="_blank" rel="noopener">Resume <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats" aria-label="Highlights">
+  <div class="spanel glass" id="spanel"></div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="proj" id="projects">
+  <div class="proj-pin" id="projPin">
+    <div class="head sh">
+      <div class="eyebrow">Live &amp; Deployed</div>
+      <h2 class="title">Projects<span class="dot">.</span></h2>
+      <span class="bar"></span>
+      <a class="pill" id="drive" href="#" target="_blank" rel="noopener"><span class="pi"><svg width="9" height="9" viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span>View My Code On GitHub</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec" id="about">
+  <div class="about">
+    <div class="sh">
+      <div class="head">
+        <div class="eyebrow">The Story Behind The Code</div>
+        <h2 class="title">About<br>Love Singh<span class="dot">.</span></h2>
+        <span class="bar"></span>
+      </div>
+      <div class="acard glass">
+        <p>I'm a <b>Computer Science Engineering graduate</b> and <b>frontend developer</b> from Bhilai, India. I build <em>responsive, animated web interfaces</em> with React.js, Tailwind CSS and GSAP — and connect them to real backends with Node.js, REST APIs and Turso. From client websites to product studios, I take projects from first commit to <em>live deployment</em>.</p>
+        <div class="tk-l">Core Toolkit &amp; Proficiencies</div>
+        <div class="badges" id="badges"></div>
+        <div class="tk-l">Download Resume</div>
+        <div class="rlinks">
+          <a class="btn red" href="Love_Singh_Frontend_Resume.pdf" target="_blank" rel="noopener">Frontend <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+          <a class="btn ghost" href="Love_Singh_Full_Stack_Resume.pdf" target="_blank" rel="noopener">Full Stack <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="hang sh" id="hang">
+      <div class="hbody" id="hbody">
+        <div class="hdrop">
+          <span class="nail"></span>
+          <svg class="strings" viewBox="0 0 300 110" aria-hidden="true"><path d="M150 0L28 100M150 0L272 100" stroke="#d8d8d8" stroke-width="1.4" fill="none" opacity=".8"/></svg>
+          <figure class="photo">
+            <div class="ph-in" id="aboutPh"></div>
+            <figcaption class="tag"><b>LOVE SINGH</b><span>FRONTEND • FULL STACK</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="sec" id="experience">
+  <div class="head sh">
+    <div class="eyebrow">Journey So Far</div>
+    <h2 class="title">Experience &amp; Education<span class="dot">.</span></h2>
+    <span class="bar"></span>
+  </div>
+  <div class="tl" id="timeline"></div>
+  <div class="certs sh">
+    <div class="tk-l">Certifications &amp; Activities</div>
+    <div class="cert-grid" id="certs"></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services">
+  <div class="head sh">
+    <div class="eyebrow">What I Can Build For You</div>
+    <h2 class="title">Services<span class="dot">.</span></h2>
+    <span class="bar"></span>
+  </div>
+  <div class="svc-list" id="svcList"></div>
+  <p class="note">*Every project is scoped individually — share your requirements and get a free, no-obligation quote.</p>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec" id="skills">
+  <div class="head sh">
+    <div class="eyebrow">Arsenal &amp; Expertise</div>
+    <h2 class="title">Technical Skills<span class="dot">.</span></h2>
+    <span class="bar"></span>
+  </div>
+  <div class="skills" id="skillGrid"></div>
+</section>
+
+<!-- ================= ARSENAL ================= -->
+<section class="sec sh" id="arsenal">
+  <div class="head">
+    <div class="eyebrow">Stack &amp; Tools</div>
+    <h2 class="title">My Arsenal<span class="dot">.</span></h2>
+    <span class="bar"></span>
+  </div>
+  <div class="tools" id="tools"></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec sh" id="contact">
+  <div class="head">
+    <div class="eyebrow">Let's Get In Touch</div>
+    <h2 class="title">Contact<span class="dot">.</span></h2>
+    <span class="bar"></span>
+  </div>
+  <div class="cwrap">
+    <a class="wa glass" id="waLink" href="#" target="_blank" rel="noopener">
+      <span class="wi"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.6c-.2-.4-.3-.4-.5-.4h-.4z"/></svg></span>
+      <span><small>WHATSAPP</small><b id="waNum"></b></span>
+    </a>
+    <div class="clinks" id="clinks"></div>
+    <form class="fcard" id="form" novalidate>
+      <div class="frow">
+        <label class="fld" id="fName"><span>Your Name</span><input name="name" autocomplete="name" placeholder="Your Name"><i class="em">Please enter your name.</i></label>
+        <label class="fld" id="fEmail"><span>Your Email</span><input name="email" type="email" autocomplete="email" placeholder="your.email@example.com"><i class="em">Please enter a valid email.</i></label>
+      </div>
+      <label class="fld" id="fMsg"><span>Message &amp; Project Scope</span><textarea name="msg" placeholder="Tell me about your website, app or idea..."></textarea><i class="em">Tell me a little more (at least 10 characters).</i></label>
+      <div class="fbot">
+        <svg class="doodle" viewBox="0 0 80 50" aria-hidden="true"><path d="M6 6c4 12 10 24 24 30 10 4 22 4 36 0M58 28l9 8-11 5M14 12l-6-7M20 16l-3-9" fill="none" stroke="#ffd3d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <button class="send" id="send" type="submit"><i class="spin"></i><span id="sendTx">Send Message</span></button>
+      </div>
+      <div class="fmsg" id="fmsg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<canvas id="fg" class="fx"></canvas>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project preview">
+  <button class="ib lb-x" id="lbX" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lb-box">
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-info">
+      <div><small id="lbCat"></small><h3 id="lbTitle"></h3><p id="lbDesc"></p><div class="lb-tags" id="lbTags"></div></div>
+      <div class="lb-nav"><span class="lb-count" id="lbCount"></span>
+        <button class="ib" id="lbPrev" aria-label="Previous project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="ib" id="lbNext" aria-label="Next project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button>
+        <a class="btn red" id="lbDrive" href="#" target="_blank" rel="noopener">Visit Live Site ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

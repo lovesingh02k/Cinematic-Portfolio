@@ -1,0 +1,19 @@
+#loader{position:fixed;inset:0;z-index:100;pointer-events:all}
+#loader .half{position:absolute;left:0;right:0;height:50.5%;background:#0a0a0c;transition:transform 1.1s cubic-bezier(.8,0,.15,1)}
+#loader .top{top:0}#loader .bot{bottom:0}
+#loader .seam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#ff3a2a 20%,#fff 50%,#ff3a2a 80%,transparent);box-shadow:0 0 30px 6px rgba(255,40,40,.8);transform:scaleX(0);opacity:0;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .4s}
+#loader .slice{position:absolute;left:0;right:0;top:46%;height:8%;background:linear-gradient(90deg,#3a0507,#ff3b1f 30%,#ffb347 50%,#ff3b1f 62%,#7a0a10);opacity:0;mix-blend-mode:screen}
+.ld-count{position:absolute;left:clamp(16px,3vw,40px);top:clamp(14px,3vh,30px);font:800 clamp(52px,8vw,110px)/1 var(--disp);color:#fff;text-shadow:0 0 24px rgba(255,255,255,.5);font-variant-numeric:tabular-nums;z-index:2}
+.ld-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90vw,420px);text-align:center;font:700 clamp(11px,1.1vw,14px)/1.5 var(--disp);letter-spacing:.14em;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.55);z-index:2}
+.ld-dot{position:absolute;left:50%;top:calc(50% + 90px);width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:pulse 1.2s ease-in-out infinite;z-index:2}
+.ld-ghost{position:absolute;left:8%;top:calc(50% - 30px);font:900 clamp(30px,4vw,60px)/1 var(--disp);color:rgba(255,255,255,.06);opacity:0;z-index:2}
+@keyframes pulse{50%{opacity:.25;transform:scale(.6)}}
+#loader.glitch .ld-text{animation:gl .12s steps(2) infinite}
+#loader.glitch .slice{animation:sl .5s steps(6) forwards}
+#loader.glitch .ld-ghost{opacity:1;animation:gl .1s steps(2) infinite}
+@keyframes gl{0%{transform:translate(-50%,-50%) skewX(0)}50%{transform:translate(calc(-50% + 4px),calc(-50% - 1px)) skewX(-8deg);text-shadow:-3px 0 #ff2433,3px 0 #fff}}
+@keyframes sl{0%{opacity:0}20%{opacity:.9;top:44%}40%{opacity:.3;top:52%;height:3%}60%{opacity:1;top:40%;height:10%}80%{opacity:.6;top:48%}100%{opacity:0}}
+#loader.open .seam{transform:scaleX(1);opacity:1}
+#loader.split .top{transform:translateY(-101%)}#loader.split .bot{transform:translateY(101%)}
+#loader.split .ld-count,#loader.split .ld-text,#loader.split .ld-dot,#loader.split .seam{opacity:0;transition:opacity .3s}
+#loader.done{display:none}

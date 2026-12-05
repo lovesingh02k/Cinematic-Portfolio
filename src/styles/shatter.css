@@ -1,0 +1,21 @@
+/* ---------- hero portrait: glass-shatter canvas ---------- */
+.portrait{mix-blend-mode:luminosity}
+/* canvas is positioned/sized from JS so it overhangs the photo box — flying shards never get cut off */
+.portrait canvas.shatter{position:absolute;display:block}
+
+/* laser streak lives inside the art layer, under the portrait */
+.hlaser{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* hero text pieces (wrapped by textShatter.js) */
+.hcopy .shw{display:inline-block;will-change:transform,opacity;transform-origin:50% 60%}
+
+/* warm key-light glow behind the head — the portrait's luminosity blend picks up this hue,
+   so the face reads warm/orange while the rest stays deep red */
+.hglow{position:absolute;bottom:0;right:clamp(0px,2.5vw,40px);width:min(66vh,46vw);height:100%;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 46% 34% at 50% 34%,rgba(255,170,90,.75) 0,rgba(255,90,40,.45) 40%,transparent 72%),
+    radial-gradient(ellipse 70% 55% at 52% 42%,rgba(255,40,30,.35) 0,transparent 70%);
+  opacity:0;transform:scale(.9);transition:opacity 1.6s .6s,transform 2s .6s cubic-bezier(.2,.9,.2,1)}
+.loaded .hglow{opacity:1;transform:none;animation:hglow 5s 2.6s ease-in-out infinite}
+@keyframes hglow{50%{opacity:.78;transform:scale(1.04)}}
+@media (max-width:760px){.hglow{width:120vw;height:78%;right:auto;left:50%;transform:translateX(-42%)}.loaded .hglow{transform:translateX(-42%);animation:none}}
