@@ -20,6 +20,7 @@
 @import "./lightbox.css";
 @import "./experience.css";
 @import "./shatter.css";
+@import './mobile-perf.css'; /* last: overrides section styles on phones */
 
 @source "../../index.html";
 @source "../js";

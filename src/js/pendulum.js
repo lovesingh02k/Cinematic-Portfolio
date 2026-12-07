@@ -108,6 +108,8 @@ function respawn() {
 
 export function swing(dt) {
   if (!photo) return;
+  // off-screen and just hanging: nothing to simulate or paint
+  if (phase === 'hang' && !mode && !sparks.length && !hang.classList.contains('in')) return;
 
   if (phase === 'loose') {
     looseT += dt;

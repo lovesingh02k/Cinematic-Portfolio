@@ -1,0 +1,20 @@
+/* ---------- phones / touch: same look, far less GPU work ----------
+   backdrop blur over constantly-animating canvases re-blurs every frame, and
+   the ambient glows are already soft gradients, so their blur filter is dropped */
+@media (pointer:coarse),(max-width:760px){
+  .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025) 40%,rgba(0,0,0,.3)),rgba(14,12,16,.62)}
+  .meta small{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(60,8,14,.85)}
+  #amb i{filter:none}
+  .nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  /* permanent will-change keeps ~40 GPU layers alive that the compositor must
+     re-layerize every frame; transforms still promote while they animate */
+  .cw,.svc,.sk,.spanel,.hcopy .shw,#amb i{will-change:auto}
+  /* hidden "before reveal" states: flat 2D instead of 3D flips + blur. Every
+     off-screen title letter / tool tile was its own GPU layer (~150 of them) */
+  .title .ch{transform:translateY(55%);filter:none}
+  .tool{transform:translateY(16px) scale(.7)}
+  /* project cards: the hover-tilt 3D setup (perspective + preserve-3d) is
+     useless on touch and made every card a permanent layer */
+  .grid,.cw{transform-style:flat;perspective:none}
+  .card{transform:none}
+}

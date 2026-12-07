@@ -44,3 +44,6 @@
   .hart::after{background:linear-gradient(0deg,rgba(14,4,6,.95) 0,rgba(14,4,6,.75) 38%,transparent 70%)}
   .hcopy{top:auto;bottom:6%;transform:none}
 }
+
+/* hero looping animations stop once it is scrolled past (set by scrollScenes) */
+.past-hero .hero *{animation-play-state:paused}

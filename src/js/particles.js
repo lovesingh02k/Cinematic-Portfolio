@@ -1,4 +1,4 @@
-import { $, clamp, lerp, reduce, mulberry } from './utils.js';
+import { $, clamp, lerp, reduce, mulberry, touch } from './utils.js';
 import { state } from './state.js';
 
 /* ---------- particle engine (behind + front canvases) ---------- */
@@ -7,9 +7,11 @@ let W = 0, H = 0, DPR = 1;
 let P = [], ORBS = [], FORBS = [], SP, BOK, R;
 const STREAKS = []; let nextStreak = 1.5;
 let mx = 0, my = 0;
+/* phones: 1x backing store (glow sprites are soft anyway), fewer particles, no front canvas */
+const LITE = touch || innerWidth < 760;
 
 function sprite(rgb, core) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, core); gr.addColorStop(.18, `rgba(${rgb},.95)`); gr.addColorStop(.45, `rgba(${rgb},.35)`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return c; }
-export function sizeParticles() { DPR = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; [cv, cf].forEach(c => { c.width = W * DPR; c.height = H * DPR; }); cx.setTransform(DPR, 0, 0, DPR, 0, 0); fx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+export function sizeParticles() { DPR = LITE ? 1 : Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; [cv, cf].forEach(c => { c.width = W * DPR; c.height = H * DPR; }); if (LITE) { cf.width = cf.height = 1; cf.style.display = 'none'; } cx.setTransform(DPR, 0, 0, DPR, 0, 0); fx.setTransform(DPR, 0, 0, DPR, 0, 0); }
 const newP = (p, far) => { p.x = (R() * 2 - 1) * 1.8; p.y = (R() * 2 - 1) * 1.2; p.z = far ? 1 : R() * .95 + .05; p.s = .5 + R() * 1.8; p.k = R() < .08 ? 3 : (R() * 3 | 0); p.tw = R() * 6.28; p.vy = -(.01 + R() * .04); p.px = null; return p; };
 
 export function initParticles() {
@@ -17,16 +19,16 @@ export function initParticles() {
   SP = [sprite('255,40,30', '#fff3e0'), sprite('255,110,40', '#fff6dc'), sprite('255,20,40', '#ffd6d6'), sprite('255,200,190', '#ffffff')];
   BOK = sprite('255,30,30', 'rgba(255,120,90,1)');
   sizeParticles();
-  const N = reduce ? 60 : (W < 700 ? 150 : 320); R = mulberry(42);
+  const N = reduce ? 60 : (LITE ? 85 : 320); R = mulberry(42);
   for (let i = 0; i < N; i++) P.push(newP({}));
-  ORBS = Array.from({ length: W < 700 ? 5 : 9 }, () => ({ x: R(), y: R(), r: 30 + R() * 70, vx: (R() - .5) * .008, vy: (R() - .5) * .006, ph: R() * 6.28, d: .3 + R() * .7 }));
-  FORBS = Array.from({ length: 3 }, () => ({ x: R(), y: R(), r: 50 + R() * 60, vx: (R() - .5) * .01, vy: (R() - .5) * .008, ph: R() * 6.28, d: 1.4 }));
+  ORBS = Array.from({ length: LITE ? 4 : 9 }, () => ({ x: R(), y: R(), r: 30 + R() * 70, vx: (R() - .5) * .008, vy: (R() - .5) * .006, ph: R() * 6.28, d: .3 + R() * .7 }));
+  FORBS = Array.from({ length: LITE ? 0 : 3 }, () => ({ x: R(), y: R(), r: 50 + R() * 60, vx: (R() - .5) * .01, vy: (R() - .5) * .008, ph: R() * 6.28, d: 1.4 }));
   addEventListener('pointermove', e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; }, { passive: true });
 }
 
 export function drawParticles(dt) {
   const vel = state.vel;
-  cx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H);
+  cx.clearRect(0, 0, W, H); if (!LITE) fx.clearRect(0, 0, W, H);
   cx.globalCompositeOperation = 'lighter'; fx.globalCompositeOperation = 'lighter';
   state.smx = lerp(state.smx, mx, .05); state.smy = lerp(state.smy, my, .05);
   const smx = state.smx, smy = state.smy;

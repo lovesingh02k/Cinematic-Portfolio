@@ -1,4 +1,5 @@
-import { $, $$, clamp, mulberry, reduce } from './utils.js';
+import { $, $$, clamp, mulberry, reduce, touch } from './utils.js';
+const LITE = touch || innerWidth < 760; // phones: skip per-word blur (a repaint per word per frame)
 import { state } from './state.js';
 
 /* =====================================================================
@@ -53,7 +54,7 @@ function measure() {
 function tick() {
   const s = state.shatterS;
   if (s <= .0005) {
-    if (applied) { pieces.forEach(p => { p.el.style.transform = ''; p.el.style.opacity = ''; p.el.style.filter = ''; }); applied = false; }
+    if (applied) { pieces.forEach(p => { p.el.style.transform = ''; p.el.style.opacity = ''; p.el.style.filter = ''; p.el.style.visibility = ''; p.gone = false; }); applied = false; }
     measured = false; glitched = false; lastS = 0; return;
   }
   if (!measured) measure();
@@ -66,12 +67,15 @@ function tick() {
   const T = state.T;
   for (const p of pieces) {
     const lt = clamp((sep - p.delay) / (1 - SPREAD));
+    // fully flown away: drop the 3D transform so it stops being a GPU layer
+    if (lt >= 1) { if (!p.gone) { p.gone = true; p.el.style.transform = ''; p.el.style.filter = ''; p.el.style.opacity = '0'; p.el.style.visibility = 'hidden'; } continue; }
+    if (p.gone) { p.gone = false; p.el.style.visibility = ''; }
     const j = lt > 0 ? 0 : crack * (1 - clamp(sep / .3)) * (p.big ? 3 : 2);
     const e = 1 - Math.pow(1 - lt, 3);
     const tx = p.dx * p.fly * e + Math.sin(T * 71 + p.k * 1.7) * j;
     const ty = p.dy * p.fly * e + lt * lt * p.grav + Math.cos(T * 63 + p.k * 2.3) * j * .7;
     p.el.style.transform = `perspective(700px) translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,${(p.z * e).toFixed(1)}px) rotateX(${(p.rx * e).toFixed(1)}deg) rotateY(${(p.ry * e).toFixed(1)}deg) rotateZ(${(p.rz * e).toFixed(1)}deg)`;
     p.el.style.opacity = (1 - Math.pow(lt, 1.4)).toFixed(3);
-    p.el.style.filter = lt > 0 ? `blur(${(lt * 6).toFixed(1)}px)` : '';
+    if (!LITE) p.el.style.filter = lt > 0 ? `blur(${(lt * 6).toFixed(1)}px)` : '';
   }
 }

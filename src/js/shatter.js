@@ -223,7 +223,7 @@ export function initShatter(host, { focus = { x: .5, y: .38 } } = {}) {
       const syncS = Math.max(clickS, scrollS);
       // publish for the text shatter: progress + impact point in viewport px
       state.shatterS = syncS;
-      if (syncS > 0) { const r = host.getBoundingClientRect(); state.impactX = r.left + impact.x * r.width / bw; state.impactY = r.top + impact.y * r.height / bh; }
+      if (syncS > 0 && state.heroP < 1) { const r = host.getBoundingClientRect(); state.impactX = r.left + impact.x * r.width / bw; state.impactY = r.top + impact.y * r.height / bh; }
       const s = Math.max(introS, syncS);
       if (dirty || Math.abs(s - lastS) > .0004) { draw(s); lastS = s; dirty = false; }
     },
